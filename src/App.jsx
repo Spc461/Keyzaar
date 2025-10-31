@@ -13,9 +13,9 @@ import ProductDetail from './pages/ProductDetail'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import OrderConfirmation from './pages/OrderConfirmation'
+import Dashboard from './pages/Dashboard'
 
 // Placeholder pages for future implementation
-const Dashboard = () => <div className="container mx-auto py-8"><h1>Dashboard - Coming Soon</h1></div>
 const NotFound = () => <div className="container mx-auto py-8"><h1>Page Not Found</h1></div>
 
 // Protected Route Component
