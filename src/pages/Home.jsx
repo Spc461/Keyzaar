@@ -9,6 +9,16 @@ const Home = () => {
   const { t, i18n } = useTranslation()
   const { currentUser } = useAuth()
   const isRTL = i18n.language === 'ar'
+  const [mockProducts] = useState([
+    { id: '1', title: 'Elden Ring', platform: 'PC', genre: 'RPG', price: 4999, rating: 4.8, totalSales: 850, featured: true, developer: 'FromSoftware', publisher: 'Bandai Namco', createdAt: new Date().toISOString() },
+    { id: '2', title: 'Baldur\'s Gate 3', platform: 'PC', genre: 'RPG', price: 5999, rating: 4.9, totalSales: 920, featured: true, developer: 'Larian Studios', publisher: 'Larian', createdAt: new Date().toISOString() },
+    { id: '3', title: 'Starfield', platform: 'Xbox', genre: 'Action-RPG', price: 6999, rating: 4.5, totalSales: 720, featured: true, developer: 'Bethesda', publisher: 'Microsoft', createdAt: new Date().toISOString() },
+    { id: '4', title: 'Final Fantasy XVI', platform: 'PlayStation', genre: 'RPG', price: 6999, rating: 4.7, totalSales: 680, featured: true, developer: 'Square Enix', publisher: 'Square Enix', createdAt: new Date().toISOString() },
+    { id: '5', title: 'Zelda: Tears of the Kingdom', platform: 'Nintendo', genre: 'Adventure', price: 4799, rating: 4.9, totalSales: 1150, featured: true, developer: 'Nintendo', publisher: 'Nintendo', createdAt: new Date().toISOString() },
+    { id: '6', title: 'Cyberpunk 2077', platform: 'PC', genre: 'Action-RPG', price: 3999, rating: 4.6, totalSales: 1200, featured: false, developer: 'CD Projekt Red', publisher: 'CD Projekt', createdAt: new Date().toISOString() },
+    { id: '7', title: 'Alan Wake 2', platform: 'PlayStation', genre: 'Thriller', price: 4499, rating: 4.4, totalSales: 450, featured: false, developer: 'Remedy', publisher: 'Epic Games', createdAt: new Date().toISOString() },
+    { id: '8', title: 'Fortnite Chapter 5', platform: 'PC', genre: 'Battle Royale', price: 0, rating: 4.3, totalSales: 2500, featured: false, developer: 'Epic Games', publisher: 'Epic Games', createdAt: new Date().toISOString() },
+  ])
 
   const platforms = [
     { name: 'PC', emoji: '🖥️', games: 5000 },
