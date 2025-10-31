@@ -2,16 +2,19 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { useCart } from '../../context/CartContext'
 import { PLATFORM_EMOJIS } from '../../utils/constants'
 
 const ProductCard = ({ product }) => {
   const { t } = useTranslation()
+  const { addToCart } = useCart()
   const [isWishlisted, setIsWishlisted] = useState(false)
 
   const handleAddToCart = (e) => {
     e.preventDefault()
-    // TODO: Implement add to cart logic
-    console.log('Added to cart:', product.id)
+    // Add the first variant to cart
+    const defaultVariant = product.variants[0]
+    addToCart(product, defaultVariant, 1)
   }
 
   const handleWishlist = (e) => {
