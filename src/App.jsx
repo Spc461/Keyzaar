@@ -15,6 +15,7 @@ import Checkout from './pages/Checkout'
 import OrderConfirmation from './pages/OrderConfirmation'
 import Dashboard from './pages/Dashboard'
 import SellerDashboard from './pages/SellerDashboard'
+import AdminDashboard from './pages/AdminDashboard'
 
 // Placeholder pages for future implementation
 const NotFound = () => <div className="container mx-auto py-8"><h1>Page Not Found</h1></div>
