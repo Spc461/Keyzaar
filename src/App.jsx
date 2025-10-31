@@ -1,0 +1,80 @@
+import React, { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useAuth } from './context/AuthContext'
+import Navbar from './components/common/Navbar'
+import Footer from './components/common/Footer'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+
+// Placeholder pages for future implementation
+const Dashboard = () => <div className="container mx-auto py-8"><h1>Dashboard - Coming Soon</h1></div>
+const Products = () => <div className="container mx-auto py-8"><h1>Products - Coming Soon</h1></div>
+const NotFound = () => <div className="container mx-auto py-8"><h1>Page Not Found</h1></div>
+
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const { currentUser, loading } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    )
+  }
+
+  return currentUser ? children : <Navigate to="/login" />
+}
+
+function App() {
+  const { i18n } = useTranslation()
+
+  useEffect(() => {
+    // Set initial language from localStorage or browser locale
+    const savedLanguage = localStorage.getItem('language')
+    const browserLanguage = navigator.language.split('-')[0]
+
+    const defaultLanguage = savedLanguage || (
+      ['ar', 'fr', 'en'].includes(browserLanguage) ? browserLanguage : 'en'
+    )
+
+    i18n.changeLanguage(defaultLanguage)
+    document.documentElement.lang = defaultLanguage
+    document.documentElement.dir = defaultLanguage === 'ar' ? 'rtl' : 'ltr'
+  }, [i18n])
+
+  return (
+    <Router>
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/products" element={<Products />} />
+
+            {/* Protected Routes */}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Fallback */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  )
+}
+
+export default App
