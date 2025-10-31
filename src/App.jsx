@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from './context/AuthContext'
+import { CartProvider } from './context/CartContext'
 import Navbar from './components/common/Navbar'
 import Footer from './components/common/Footer'
 import Home from './pages/Home'
@@ -9,6 +10,9 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Products from './pages/Products'
 import ProductDetail from './pages/ProductDetail'
+import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import OrderConfirmation from './pages/OrderConfirmation'
 
 // Placeholder pages for future implementation
 const Dashboard = () => <div className="container mx-auto py-8"><h1>Dashboard - Coming Soon</h1></div>
