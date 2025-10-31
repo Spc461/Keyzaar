@@ -48,6 +48,25 @@ const Navbar = () => {
 
             <LanguageSwitcher />
 
+            {/* Cart Icon */}
+            <Link to="/cart" className="relative">
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                className="text-2xl hover:text-accent transition-colors"
+              >
+                🛒
+              </motion.div>
+              {cartItemCount > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -top-2 -right-3 bg-accent text-secondary font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center"
+                >
+                  {cartItemCount}
+                </motion.span>
+              )}
+            </Link>
+
             {loading ? (
               <div className="animate-pulse w-10 h-10 bg-primary rounded-full"></div>
             ) : currentUser ? (
