@@ -39,30 +39,76 @@ const Checkout = () => {
     setError('')
 
     try {
-      // Simulate creating order
-      const order = {
-        id: `ORD-${Date.now()}`,
+      // Step 1: Create order object
+      const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
+
+      const order = await createOrder({
         userId: currentUser.uid,
         items: cartItems.map(item => ({
-          ...item,
+          cartItemId: item.cartItemId,
           productId: item.productId,
           variantId: item.variantId,
+          title: item.title,
+          edition: item.edition,
+          region: item.region,
+          unitPrice: item.unitPrice,
+          quantity: item.quantity,
         })),
         paymentMethod: formData.paymentMethod,
         billingAddress: formData.billingAddress,
         couponCode: formData.couponCode,
-        subtotal: cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
+        couponDiscount: 0,
+        subtotal,
         total,
-        status: 'pending',
-        createdAt: new Date().toISOString(),
+      })
+
+      // Step 2: Fraud detection analysis
+      const userHistory = getMockUserHistory(currentUser.uid)
+      const fraudAnalysis = analyzeFraud(order, currentUser, userHistory)
+
+      console.log('Fraud Analysis:', fraudAnalysis)
+
+      if (fraudAnalysis.decision === 'HOLD') {
+        throw new Error('Order flagged for verification. Please contact support.')
       }
 
-      // TODO: In Phase 4, save this to Firestore and handle payment processing
-      console.log('Order created:', order)
+      // Step 3: Send order confirmation email
+      await sendOrderConfirmationEmail(currentUser, order)
 
-      // Clear cart and redirect to confirmation
+      // Step 4: Process payment
+      const paymentData = {
+        orderId: order.id,
+        total,
+        items: cartItems,
+        ...formData.billingAddress,
+      }
+
+      let paymentResult
+      try {
+        paymentResult = await processPayment(formData.paymentMethod, paymentData)
+
+        if (!paymentResult.success) {
+          throw new Error(paymentResult.error || 'Payment failed')
+        }
+      } catch (paymentError) {
+        setError(`Payment processing failed: ${paymentError.message}`)
+        console.error('Payment error:', paymentError)
+        return
+      }
+
+      // Step 5: Confirm payment and deliver keys
+      const updatedOrder = await confirmPayment(
+        order.id,
+        paymentResult.transactionId,
+        formData.paymentMethod
+      )
+
+      // Step 6: Send keys delivery email
+      await sendKeyDeliveryEmail(currentUser, updatedOrder, updatedOrder.keys)
+
+      // Step 7: Clear cart and redirect to confirmation
       clearCart()
-      navigate('/order-confirmation', { state: { order } })
+      navigate('/order-confirmation', { state: { order: updatedOrder } })
     } catch (err) {
       setError('Failed to create order. Please try again.')
       console.error('Checkout error:', err)
