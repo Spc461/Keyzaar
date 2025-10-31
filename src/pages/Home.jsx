@@ -108,6 +108,17 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Recommendations Section */}
+      <section className="py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <RecommendationPanel
+            products={mockProducts}
+            type={currentUser ? 'personalized' : 'trending'}
+            limit={6}
+          />
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-16 md:py-24 bg-secondary">
         <div className="container mx-auto px-4">
