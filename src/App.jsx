@@ -7,10 +7,11 @@ import Footer from './components/common/Footer'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Products from './pages/Products'
+import ProductDetail from './pages/ProductDetail'
 
 // Placeholder pages for future implementation
 const Dashboard = () => <div className="container mx-auto py-8"><h1>Dashboard - Coming Soon</h1></div>
-const Products = () => <div className="container mx-auto py-8"><h1>Products - Coming Soon</h1></div>
 const NotFound = () => <div className="container mx-auto py-8"><h1>Page Not Found</h1></div>
 
 // Protected Route Component
