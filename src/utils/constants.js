@@ -307,3 +307,54 @@ export const COLORS = {
   secondary: "#111111",
   highlight: "#F5F5F5",
 }
+
+export const SAMPLE_COUPONS = [
+  {
+    code: "WELCOME10",
+    description: "Welcome discount - 10% off",
+    discountType: "percentage",
+    discountValue: 10,
+    minPurchaseAmount: 0,
+    applicablePlatforms: [],
+  },
+  {
+    code: "SUMMER20",
+    description: "Summer sale - 20% off",
+    discountType: "percentage",
+    discountValue: 20,
+    minPurchaseAmount: 2000,
+    applicablePlatforms: ["PC", "PlayStation"],
+  },
+  {
+    code: "SAVE500",
+    description: "Fixed discount - 500 DZD off",
+    discountType: "fixed",
+    discountValue: 500,
+    minPurchaseAmount: 3000,
+    applicablePlatforms: [],
+  },
+  {
+    code: "XBOX15",
+    description: "Xbox games - 15% off",
+    discountType: "percentage",
+    discountValue: 15,
+    minPurchaseAmount: 1500,
+    applicablePlatforms: ["Xbox"],
+  },
+  {
+    code: "NINTENDO25",
+    description: "Nintendo - 25% off",
+    discountType: "percentage",
+    discountValue: 25,
+    minPurchaseAmount: 0,
+    applicablePlatforms: ["Nintendo"],
+  },
+]
+
+export const PAYMENT_METHODS = [
+  { id: "paypal", label: "PayPal", icon: "💳", description: "Secure international payment" },
+  { id: "ccp", label: "CCP (Chèques Postaux)", icon: "🏤", description: "Algerian postal payment" },
+  { id: "edahabia", label: "Edahabia Mobile", icon: "📱", description: "Post mobile payment" },
+  { id: "cib", label: "CIB Card", icon: "🏦", description: "Algerian bank card payment" },
+  { id: "visa", label: "Visa / MasterCard", icon: "💳", description: "International debit/credit card" },
+]
