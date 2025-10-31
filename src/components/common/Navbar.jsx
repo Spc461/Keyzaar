@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../context/AuthContext'
+import { useCart } from '../../context/CartContext'
 import { logOut } from '../../services/auth'
 import LanguageSwitcher from './LanguageSwitcher'
 import { motion } from 'framer-motion'
@@ -9,6 +10,7 @@ import { motion } from 'framer-motion'
 const Navbar = () => {
   const { t, i18n } = useTranslation()
   const { currentUser, loading } = useAuth()
+  const { cartItemCount } = useCart()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
 
