@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
+import RecommendationPanel from '../components/ai/RecommendationPanel'
 
 const Home = () => {
   const { t, i18n } = useTranslation()
