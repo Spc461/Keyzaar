@@ -167,6 +167,16 @@ const Navbar = () => {
             </Link>
             <LanguageSwitcher />
 
+            {/* Mobile Cart Icon */}
+            <Link to="/cart" className="flex items-center gap-2 hover:text-accent transition-colors">
+              🛒 {t('checkout.cart')}
+              {cartItemCount > 0 && (
+                <span className="bg-accent text-secondary font-bold text-xs px-2 py-1 rounded-full">
+                  {cartItemCount}
+                </span>
+              )}
+            </Link>
+
             {!loading && (
               <>
                 {currentUser ? (
