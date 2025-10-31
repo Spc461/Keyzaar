@@ -83,6 +83,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/seller"
+              element={
+                <ProtectedRoute>
+                  <SellerDashboard />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Fallback */}
             <Route path="*" element={<NotFound />} />
