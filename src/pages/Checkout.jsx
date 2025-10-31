@@ -6,6 +6,10 @@ import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import CheckoutForm from '../components/checkout/CheckoutForm'
 import OrderSummary from '../components/checkout/OrderSummary'
+import { processPayment } from '../services/payment'
+import { createOrder, confirmPayment } from '../services/order'
+import { analyzeFraud, getMockUserHistory } from '../services/fraudDetection'
+import { sendOrderConfirmationEmail, sendKeyDeliveryEmail } from '../services/notification'
 import { SAMPLE_PRODUCTS } from '../utils/constants'
 
 const Checkout = () => {
