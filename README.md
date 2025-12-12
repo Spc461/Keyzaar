@@ -4,6 +4,7 @@ A powerful Python tool for removing Google Gemini Synthid watermarks from images
 
 ## Features
 
+- **🎨 Web UI**: Beautiful drag-and-drop interface for easy use
 - **Multiple Removal Methods**: DCT, Wavelet, Bilateral, Combined, and Aggressive approaches
 - **Automatic Detection**: Estimates watermark strength automatically
 - **Batch Processing**: Process multiple images at once
@@ -36,8 +37,30 @@ pip install -e .
 - SciPy
 - Click
 - tqdm
+- Gradio (for Web UI)
 
 ## Usage
+
+### 🎨 Web UI (Easiest!)
+
+Launch the beautiful web interface with drag-and-drop support:
+
+```bash
+python app.py
+```
+
+Then open your browser to **http://localhost:7860**
+
+**Features:**
+- 📤 Drag & drop image upload
+- 📊 One-click watermark analysis
+- ⚙️ Easy settings adjustment
+- 📥 Instant preview and download
+- 💡 Built-in tips and recommendations
+
+**See [UI_GUIDE.md](UI_GUIDE.md) for detailed web UI documentation.**
+
+---
 
 ### Command Line Interface
 
