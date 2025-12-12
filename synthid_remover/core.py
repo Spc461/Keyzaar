@@ -34,6 +34,9 @@ class SynthidRemover:
         
         logger.info(f"Removing watermark using {self.method.value} method (strength: {strength})")
         
+        # First remove bottom-right logo (Google Gemini)
+        image = self._remove_corner_logo(image)
+        
         if self.method == RemovalMethod.DCT:
             return self._remove_dct(image, strength)
         elif self.method == RemovalMethod.WAVELET:
@@ -121,25 +124,34 @@ class SynthidRemover:
         return bilateral_result
     
     def _remove_aggressive(self, image: np.ndarray, strength: float) -> np.ndarray:
-        result = self._remove_dct(image, min(strength * 1.2, 1.0))
+        # Apply multiple passes of different methods
+        result = self._remove_dct(image, min(strength * 1.5, 1.0))
         
-        result = self._remove_bilateral(result, min(strength * 1.1, 1.0))
+        result = self._remove_bilateral(result, min(strength * 1.3, 1.0))
         
-        result = self._remove_wavelet(result, min(strength * 0.8, 1.0))
+        result = self._remove_wavelet(result, min(strength, 1.0))
         
-        kernel = np.ones((3, 3), np.float32) / 9
+        # Apply morphological operations to remove remaining artifacts
+        kernel = np.ones((5, 5), np.float32) / 25
         result = cv2.filter2D(result, -1, kernel)
         
+        # Strong denoising
         denoised = cv2.fastNlMeansDenoisingColored(
             result, None, 
-            h=int(10 * strength), 
-            hColor=int(10 * strength), 
+            h=int(15 * strength), 
+            hColor=int(15 * strength), 
             templateWindowSize=7, 
             searchWindowSize=21
         )
         
-        alpha = 0.7
-        result = cv2.addWeighted(result, alpha, denoised, 1.0 - alpha, 0)
+        # Additional median blur to remove persistent patterns
+        result = cv2.medianBlur(denoised, 5)
+        
+        # Apply another pass of bilateral filtering
+        result = cv2.bilateralFilter(result, 9, 100, 100)
+        
+        alpha = 0.6
+        result = cv2.addWeighted(denoised, alpha, result, 1.0 - alpha, 0)
         
         return result.astype(np.uint8)
     
@@ -177,6 +189,39 @@ class SynthidRemover:
         magnitude = np.abs(data)
         sign = np.sign(data)
         return sign * np.maximum(magnitude - threshold, 0)
+    
+    def _remove_corner_logo(self, image: np.ndarray) -> np.ndarray:
+        """Remove visible logo from bottom-right corner (Google Gemini watermark)"""
+        result = image.copy()
+        h, w = image.shape[:2]
+        
+        # Define corner region (bottom-right 15% of image)
+        corner_h = int(h * 0.15)
+        corner_w = int(w * 0.15)
+        
+        if corner_h < 20 or corner_w < 20:
+            return result
+        
+        # Extract corner region
+        corner = result[h-corner_h:h, w-corner_w:w].copy()
+        
+        # Apply aggressive inpainting to corner
+        mask = np.ones((corner_h, corner_w), dtype=np.uint8) * 255
+        
+        # Use cv2 inpainting with larger radius
+        corner_inpainted = cv2.inpaint(corner, mask, 15, cv2.INPAINT_NS)
+        
+        # Also apply strong blur to blend
+        corner_blurred = cv2.GaussianBlur(corner_inpainted, (25, 25), 0)
+        
+        # Blend with original using alpha
+        alpha = 0.7
+        corner_final = cv2.addWeighted(corner_inpainted, alpha, corner_blurred, 1-alpha, 0)
+        
+        # Replace corner in result
+        result[h-corner_h:h, w-corner_w:w] = corner_final
+        
+        return result
     
     def estimate_watermark_strength(self, image: np.ndarray) -> float:
         gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
