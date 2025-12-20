@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-secondary-900 text-soft-white font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-glass bg-glass border border-white/20 rounded-lg shadow-glass;
+  }
+  
+  .glass-card-dark {
+    @apply backdrop-blur-glass bg-glass-dark border border-black/20 rounded-lg shadow-glass;
+  }
+  
+  .glow-button {
+    @apply relative overflow-hidden bg-keyzaar-gradient text-white font-semibold py-3 px-6 rounded-lg shadow-glow transition-all duration-300 hover:shadow-glow-blue hover:scale-105;
+  }
+  
+  .glow-button::before {
+    content: '';
+    @apply absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full transition-transform duration-500;
+  }
+  
+  .glow-button:hover::before {
+    @apply translate-x-full;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-glow hover:-translate-y-2;
+  }
+  
+  .nav-link {
+    @apply text-soft-white/80 hover:text-accent transition-colors duration-300 font-medium;
+  }
+  
+  .search-input {
+    @apply bg-secondary-800/50 border border-secondary-600/50 rounded-lg px-4 py-2 text-soft-white placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent backdrop-blur-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-700 hover:bg-secondary-600 text-soft-white font-semibold py-2 px-4 rounded-lg transition-colors duration-300;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent-600 text-secondary-900 font-semibold py-2 px-4 rounded-lg transition-colors duration-300;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-gradient {
+    @apply bg-keyzaar-gradient bg-clip-text text-transparent;
+  }
+  
+  .border-gradient {
+    @apply border border-transparent bg-gradient-to-r from-primary to-accent bg-clip-border;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent-600;
+}
+
+/* Loading animations */
+.loading-spinner {
+  @apply inline-block w-6 h-6 border-2 border-soft-white/20 border-t-accent rounded-full animate-spin;
+}
+
+/* Mobile menu animations */
+.mobile-menu-enter {
+  @apply transform -translate-x-full;
+}
+
+.mobile-menu-enter-active {
+  @apply transform translate-x-0 transition-transform duration-300 ease-in-out;
+}
+
+.mobile-menu-exit {
+  @apply transform translate-x-0;
+}
+
+.mobile-menu-exit-active {
+  @apply transform -translate-x-full transition-transform duration-300 ease-in-out;
+}
